@@ -1,918 +1,761 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>APKSmash – Download Free Apps & Games for Android</title>
-    <!-- META TAGS (from your site) -->
-    <meta name="description" content="Download Android apps easily on APKSmash: the latest updated APKs, totally free and 100% safe. Discover the best games and programs for your device today.">
-    <meta name="keywords" content="APK, Android apps, free games, download, mod apk, safe">
-    <meta name="author" content="APKSmash">
-    <meta name="robots" content="index, follow">
-    <!-- Open Graph (from your OG tags) -->
-    <meta property="og:locale" content="en_US">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="APKSmash – Download Free Apps & Games for Android">
-    <meta property="og:description" content="Download Android apps easily on APKSmash: the latest updated APKs, totally free and 100% safe. Discover the best games and programs for your device today.">
-    <meta property="og:url" content="https://apksmash.com/en/">
-    <meta property="og:site_name" content="APKSmash">
-    <meta property="og:image" content="https://apksmash.com/wp-content/uploads/2026/01/Untitled-1-png.webp">
-    <meta property="og:image:secure_url" content="https://apksmash.com/wp-content/uploads/2026/01/Untitled-1-png.webp">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:type" content="image/png">
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="APKSmash">
-    <meta name="twitter:description" content="Download Android apps easily on APKSmash: the latest updated APKs, totally free and 100% safe.">
-    <meta name="twitter:image" content="https://apksmash.com/wp-content/uploads/2026/01/Untitled-1-png.webp">
-    <!-- Favicon (from your site) -->
-    <link rel="icon" type="image/png" href="https://apksmash.com/favicon.png">
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <!-- Google Font (optional) -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
-    <style>
-      /* ===== Professional Styles (same as previous, with minor tweaks) ===== */
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      }
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APKSmash – Download Free Apps & Games for Android</title>
+  <!-- META TAGS (from your site) -->
+  <meta name="description" content="Download Android apps easily on APKSmash: the latest updated APKs, totally free and 100% safe. Discover the best games and programs for your device today.">
+  <meta name="keywords" content="APK, Android apps, free games, download, mod apk, safe">
+  <meta name="author" content="APKSmash">
+  <meta name="robots" content="index, follow">
+  <!-- Open Graph (from your OG tags) -->
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="APKSmash – Download Free Apps & Games for Android">
+  <meta property="og:description" content="Download Android apps easily on APKSmash: the latest updated APKs, totally free and 100% safe. Discover the best games and programs for your device today.">
+  <meta property="og:url" content="https://apksmash.com/en/">
+  <meta property="og:site_name" content="APKSmash">
+  <!-- No image in OG (since no images used) -->
+  <meta property="og:image" content="">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="APKSmash">
+  <meta name="twitter:description" content="Download Android apps easily on APKSmash: the latest updated APKs, totally free and 100% safe.">
+  <!-- Favicon (from your site) -->
+  <link rel="icon" type="image/png" href="https://apksmash.com/favicon.png">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Professional Styles ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    body {
+      background-color: #f9fafc;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .site-header {
+      background: white;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid #eef2f6;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .logo a {
+      font-size: 0; /* hide any text */
+      display: flex;
+      align-items: center;
+    }
+    .logo svg {
+      height: 40px;
+      width: auto;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #334155;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: #325baa;
+    }
+    .btn-outline {
+      border: 1px solid #325baa;
+      border-radius: 40px;
+      padding: 0.5rem 1.5rem;
+      color: #325baa;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .btn-outline:hover {
+      background: #325baa;
+      color: white;
+    }
+    .hero {
+      background: linear-gradient(145deg, #ffffff 0%, #f0f4fa 100%);
+      padding: 4rem 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      color: #0f172a;
+    }
+    .hero h1 i {
+      color: #325baa;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: #475569;
+      margin-bottom: 2rem;
+      max-width: 90%;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #325baa;
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 8px 16px -8px rgba(50,91,170,0.3);
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-primary:hover {
+      background: #1e3f7a;
+      transform: scale(1.02);
+    }
+    .btn-secondary {
+      background: white;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .btn-secondary:hover {
+      background: #f1f5f9;
+    }
+    .hero-image {
+      background: #e2e8f0;
+      border-radius: 28px;
+      padding: 2rem;
+      text-align: center;
+      color: #325baa;
+      font-size: 8rem;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+    }
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 1rem;
+      color: #0f172a;
+    }
+    .section-sub {
+      text-align: center;
+      color: #64748b;
+      max-width: 700px;
+      margin: 0 auto 3rem auto;
+      font-size: 1.2rem;
+    }
+    .section-pad {
+      padding: 5rem 0;
+    }
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .app-card {
+      background: white;
+      border-radius: 28px;
+      padding: 2rem 1.5rem 1.8rem 1.5rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.04);
+      transition: transform 0.15s, box-shadow 0.2s;
+      border: 1px solid #f0f4fe;
+      text-align: center;
+    }
+    .app-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 40px -15px rgba(50,91,170,0.15);
+    }
+    .app-icon {
+      font-size: 4rem;
+      color: #325baa;
+      margin-bottom: 1rem;
+    }
+    .app-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.3rem;
+      color: #0f172a;
+    }
+    .app-meta {
+      color: #64748b;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+    .app-size {
+      background: #eef2ff;
+      color: #325baa;
+      border-radius: 40px;
+      padding: 0.4rem 1rem;
+      display: inline-block;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+    .trust-item {
+      background: white;
+      padding: 2rem 1.5rem;
+      border-radius: 32px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+      border: 1px solid #f0f4fe;
+    }
+    .trust-item i {
+      font-size: 2.8rem;
+      color: #325baa;
+      margin-bottom: 1.5rem;
+    }
+    .trust-item h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .trust-item p {
+      color: #475569;
+    }
+    .process-steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    .step {
+      flex: 1 1 200px;
+      background: white;
+      border-radius: 32px;
+      padding: 2rem 1.5rem;
+      border: 1px solid #e9eef4;
+      position: relative;
+    }
+    .step-number {
+      background: #325baa;
+      color: white;
+      width: 48px;
+      height: 48px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .testimonials {
+      background: #ffffff;
+      border-top: 1px solid #eef2f6;
+      border-bottom: 1px solid #eef2f6;
+    }
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .testimonial-card {
+      background: #f8fafc;
+      border-radius: 28px;
+      padding: 2rem;
+      border: 1px solid #e9eef4;
+    }
+    .testimonial-card p {
+      font-style: italic;
+      margin: 1.5rem 0;
+      color: #334155;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .testimonial-author i {
+      font-size: 3rem;
+      color: #94a3b8;
+    }
+    .site-footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 3rem 0 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    .footer-col p {
+      margin: 1rem 0;
+    }
+    .footer-logo {
+      font-size: 2rem;
+      font-weight: 700;
+      color: white;
+    }
+    .footer-logo span {
+      color: #3b82f6;
+    }
+    .social-links a {
+      color: #94a3b8;
+      margin-right: 1.2rem;
+      font-size: 1.4rem;
+      transition: color 0.2s;
+    }
+    .social-links a:hover {
+      color: white;
+    }
+    .footer-bottom {
+      border-top: 1px solid #1e293b;
+      padding-top: 2rem;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.5rem; }
+      .header-inner { flex-direction: column; gap: 1rem; }
+      .nav-links { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+    }
+    .highlight {
+      color: #325baa;
+    }
+    /* remove underline from logo link */
+    .logo a {
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
 
-      body {
-        background-color: #f9fafc;
-        color: #1e293b;
-        line-height: 1.5;
-      }
-
-      .container {
-        max-width: 1280px;
-        margin: 0 auto;
-        padding: 0 2rem;
-      }
-
-      .site-header {
-        background: white;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-        padding: 1rem 0;
-        position: sticky;
-        top: 0;
-        z-index: 50;
-        border-bottom: 1px solid #eef2f6;
-      }
-
-      .header-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-      }
-
-      .logo a {
-        font-size: 2rem;
-        font-weight: 700;
-        color: #325baa;
-        /* primary color from your site */
-        text-decoration: none;
-        letter-spacing: -0.5px;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-      }
-
-      .logo svg {
-        height: 40px;
-        width: auto;
-      }
-
-      .nav-links {
-        display: flex;
-        gap: 2rem;
-        align-items: center;
-      }
-
-      .nav-links a {
-        text-decoration: none;
-        font-weight: 500;
-        color: #334155;
-        transition: color 0.2s;
-      }
-
-      .nav-links a:hover {
-        color: #325baa;
-      }
-
-      .btn-outline {
-        border: 1px solid #325baa;
-        border-radius: 40px;
-        padding: 0.5rem 1.5rem;
-        color: #325baa;
-        font-weight: 600;
-        transition: 0.2s;
-      }
-
-      .btn-outline:hover {
-        background: #325baa;
-        color: white;
-      }
-
-      .hero {
-        background: linear-gradient(145deg, #ffffff 0%, #f0f4fa 100%);
-        padding: 4rem 0;
-        border-bottom: 1px solid #e2e8f0;
-      }
-
-      .hero-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 3rem;
-        align-items: center;
-      }
-
-      .hero h1 {
-        font-size: 3.2rem;
-        font-weight: 800;
-        line-height: 1.2;
-        margin-bottom: 1.5rem;
-        color: #0f172a;
-      }
-
-      .hero h1 i {
-        color: #325baa;
-      }
-
-      .hero p {
-        font-size: 1.2rem;
-        color: #475569;
-        margin-bottom: 2rem;
-        max-width: 90%;
-      }
-
-      .hero-buttons {
-        display: flex;
-        gap: 1rem;
-        flex-wrap: wrap;
-      }
-
-      .btn-primary {
-        background: #325baa;
-        color: white;
-        padding: 0.8rem 2rem;
-        border-radius: 40px;
-        text-decoration: none;
-        font-weight: 600;
-        box-shadow: 0 8px 16px -8px rgba(50, 91, 170, 0.3);
-        transition: all 0.2s;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-      }
-
-      .btn-primary:hover {
-        background: #1e3f7a;
-        transform: scale(1.02);
-      }
-
-      .btn-secondary {
-        background: white;
-        color: #1e293b;
-        border: 1px solid #cbd5e1;
-        padding: 0.8rem 2rem;
-        border-radius: 40px;
-        text-decoration: none;
-        font-weight: 500;
-        transition: 0.2s;
-      }
-
-      .btn-secondary:hover {
-        background: #f1f5f9;
-      }
-
-      .hero-image img {
-        width: 100%;
-        border-radius: 28px;
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-        border: 1px solid rgba(255, 255, 255, 0.5);
-      }
-
-      .section-title {
-        font-size: 2.5rem;
-        font-weight: 700;
-        text-align: center;
-        margin-bottom: 1rem;
-        color: #0f172a;
-      }
-
-      .section-sub {
-        text-align: center;
-        color: #64748b;
-        max-width: 700px;
-        margin: 0 auto 3rem auto;
-        font-size: 1.2rem;
-      }
-
-      .section-pad {
-        padding: 5rem 0;
-      }
-
-      .apps-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 2rem;
-        margin-top: 2rem;
-      }
-
-      .app-card {
-        background: white;
-        border-radius: 28px;
-        padding: 2rem 1.5rem 1.8rem 1.5rem;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
-        transition: transform 0.15s, box-shadow 0.2s;
-        border: 1px solid #f0f4fe;
-        text-align: center;
-      }
-
-      .app-card:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 30px 40px -15px rgba(50, 91, 170, 0.15);
-      }
-
-      .app-img {
-        width: 96px;
-        height: 96px;
-        margin: 0 auto 1.5rem auto;
-        border-radius: 24px;
-        background: #f1f5f9;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-      }
-
-      .app-img img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      .app-card h3 {
-        font-size: 1.5rem;
-        margin-bottom: 0.3rem;
-        color: #0f172a;
-      }
-
-      .app-meta {
-        color: #64748b;
-        margin-bottom: 1rem;
-        font-size: 0.95rem;
-      }
-
-      .app-size {
-        background: #eef2ff;
-        color: #325baa;
-        border-radius: 40px;
-        padding: 0.4rem 1rem;
-        display: inline-block;
-        font-weight: 600;
-        font-size: 0.9rem;
-      }
-
-      .trust-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 2rem;
-        text-align: center;
-      }
-
-      .trust-item {
-        background: white;
-        padding: 2rem 1.5rem;
-        border-radius: 32px;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.02);
-        border: 1px solid #f0f4fe;
-      }
-
-      .trust-item i {
-        font-size: 2.8rem;
-        color: #325baa;
-        margin-bottom: 1.5rem;
-      }
-
-      .trust-item h3 {
-        font-size: 1.5rem;
-        margin-bottom: 0.75rem;
-      }
-
-      .trust-item p {
-        color: #475569;
-      }
-
-      .process-steps {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 2rem;
-        margin: 3rem 0;
-      }
-
-      .step {
-        flex: 1 1 200px;
-        background: white;
-        border-radius: 32px;
-        padding: 2rem 1.5rem;
-        border: 1px solid #e9eef4;
-        position: relative;
-      }
-
-      .step-number {
-        background: #325baa;
-        color: white;
-        width: 48px;
-        height: 48px;
-        border-radius: 30px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 700;
-        font-size: 1.5rem;
-        margin-bottom: 1.5rem;
-      }
-
-      .testimonials {
-        background: #ffffff;
-        border-top: 1px solid #eef2f6;
-        border-bottom: 1px solid #eef2f6;
-      }
-
-      .testimonial-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 2rem;
-      }
-
-      .testimonial-card {
-        background: #f8fafc;
-        border-radius: 28px;
-        padding: 2rem;
-        border: 1px solid #e9eef4;
-      }
-
-      .testimonial-card p {
-        font-style: italic;
-        margin: 1.5rem 0;
-        color: #334155;
-      }
-
-      .testimonial-author {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-      }
-
-      .testimonial-author img {
-        width: 48px;
-        height: 48px;
-        border-radius: 50%;
-        object-fit: cover;
-      }
-
-      .site-footer {
-        background: #0f172a;
-        color: #cbd5e1;
-        padding: 3rem 0 2rem;
-      }
-
-      .footer-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-        gap: 2rem;
-        margin-bottom: 3rem;
-      }
-
-      .footer-col p {
-        margin: 1rem 0;
-      }
-
-      .footer-logo {
-        font-size: 2rem;
-        font-weight: 700;
-        color: white;
-      }
-
-      .footer-logo span {
-        color: #3b82f6;
-      }
-
-      .social-links a {
-        color: #94a3b8;
-        margin-right: 1.2rem;
-        font-size: 1.4rem;
-        transition: color 0.2s;
-      }
-
-      .social-links a:hover {
-        color: white;
-      }
-
-      .footer-bottom {
-        border-top: 1px solid #1e293b;
-        padding-top: 2rem;
-        text-align: center;
-        font-size: 0.9rem;
-      }
-
-      @media (max-width: 768px) {
-        .hero-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .hero h1 {
-          font-size: 2.5rem;
-        }
-
-        .header-inner {
-          flex-direction: column;
-          gap: 1rem;
-        }
-
-        .nav-links {
-          flex-wrap: wrap;
-          justify-content: center;
-          gap: 1rem;
-        }
-      }
-
-      .highlight {
-        color: #325baa;
-      }
-    </style>
-  </head>
-  <body>
-    <!-- ========== SCHEMA.ORG (Organization, WebSite, SoftwareApplication) ========== -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [{
-          "@type": "Organization",
-          "@id": "https://apksmash.com/#organization",
-          "name": "APKSmash",
-          "url": "https://apksmash.com/",
-          "logo": "https://apksmash.com/wp-content/uploads/2026/01/Untitled-1-png.webp",
-          "sameAs": ["https://www.facebook.com/APKSmash", "https://t.me/APKSmash"],
-          "description": "Download Android apps easily on APKSmash: the latest updated APKs, totally free and 100% safe.",
-          "email": "contact@apksmash.com",
-          "foundingDate": "2020"
-        }, {
-          "@type": "WebSite",
-          "@id": "https://apksmash.com/#website",
-          "url": "https://apksmash.com/",
-          "name": "APKSmash",
-          "publisher": {
-            "@id": "https://apksmash.com/#organization"
+<!-- ========== SCHEMA.ORG (Organization, WebSite, SoftwareApplication) ========== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://apksmash.com/#organization",
+      "name": "APKSmash",
+      "url": "https://apksmash.com/",
+      "sameAs": [
+        "https://www.facebook.com/APKSmash",
+        "https://t.me/APKSmash"
+      ],
+      "description": "Download Android apps easily on APKSmash: the latest updated APKs, totally free and 100% safe.",
+      "email": "contact@apksmash.com",
+      "foundingDate": "2020"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://apksmash.com/#website",
+      "url": "https://apksmash.com/",
+      "name": "APKSmash",
+      "publisher": { "@id": "https://apksmash.com/#organization" }
+    },
+    {
+      "@type": "ItemList",
+      "name": "Featured Android apps on APKSmash",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Muka Downloader",
+            "applicationCategory": "Tools",
+            "operatingSystem": "Android",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "version": "1.4.3.1",
+            "fileSize": "18.16 MB"
           }
-        }, {
-          "@type": "ItemList",
-          "name": "Featured Android apps on APKSmash",
-          "itemListElement": [{
-            "@type": "ListItem",
-            "position": 1,
-            "item": {
-              "@type": "SoftwareApplication",
-              "name": "Muka Downloader",
-              "applicationCategory": "Tools",
-              "operatingSystem": "Android",
-              "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD"
-              },
-              "version": "1.4.3.1",
-              "fileSize": "18.16 MB"
-            }
-          }, {
-            "@type": "ListItem",
-            "position": 2,
-            "item": {
-              "@type": "SoftwareApplication",
-              "name": "Yacine TV",
-              "applicationCategory": "Entertainment",
-              "operatingSystem": "Android",
-              "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD"
-              },
-              "version": "3.2",
-              "fileSize": "8.40 MB"
-            }
-          }, {
-            "@type": "ListItem",
-            "position": 3,
-            "item": {
-              "@type": "SoftwareApplication",
-              "name": "Exness Trade: Online Trading",
-              "applicationCategory": "Finance",
-              "operatingSystem": "Android",
-              "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD"
-              },
-              "version": "3.64.8",
-              "fileSize": "78.41 MB"
-            }
-          }, {
-            "@type": "ListItem",
-            "position": 4,
-            "item": {
-              "@type": "SoftwareApplication",
-              "name": "Microsoft Teams",
-              "applicationCategory": "Business",
-              "operatingSystem": "Android",
-              "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD"
-              },
-              "version": "1416/1.0.0.2025022204",
-              "fileSize": "200.08 MB"
-            }
-          }]
-        }]
-      }
-    </script>
-    <!-- HEADER (with your actual logo SVG) -->
-    <header class="site-header">
-      <div class="container header-inner">
-        <div class="logo">
-          <a href="https://apksmash.com/en/">
-            <!-- Your logo SVG (exact copy from your site) -->
-            <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 186.2 42.5" style="enable-background:new 0 0 186.2 42.5; height:40px;" space="preserve">
-              <g>
-                <g transform="translate(0.000000,1024.000000) scale(0.100000,-0.100000)">
-                  <path class="st0" fill="#325BAA" d="M1672,10041.8c-6.5-46.2-12.5-89.4-13.5-96.2l-1.7-12.2l25-0.4l25.1-0.4l0.7,5.6c0.4,3.1,2.2,18.7,4.2,34.7 c2,15.9,4.5,32,5.6,35.8c2.7,8.8,9.7,15.9,17,16.8c12.1,1.5,18-4.6,17.8-18.4c-0.1-7.3-7.7-63.5-9.7-71.7 c-0.7-2.8-0.1-2.8,25.1-2.4l25.7,0.4l1.8,14.3c1,7.9,3.7,27.7,5.9,43.8c6.6,45.5,5.1,59.4-7.7,70.5c-6.7,6-13.8,8-27.5,8 c-13.8-0.1-24.7-3.5-34.1-10.4c-4.2-3.1-6-3.8-6.3-2.4c-0.1,1,1.5,15.9,3.9,33.1c2.2,17.1,4.2,32.1,4.2,33.3c0,1.7-4.1,2-25,2 h-24.8L1672,10041.8z"></path>
-                  <path class="st0" fill="#325BAA" d="M1045.8,10122.1c-34.1-6.9-55-25.7-58.8-52.9c-2.4-17.4,3.5-33.8,15.7-43.7c7.2-5.9,16.8-11,33.3-17.1 c16.7-6.5,23-9.8,26.5-14.2c8.3-10.5-1.4-20.6-21.5-22.6c-10.4-1-25.3,2.5-44.4,10.2c-7,2.8-12.9,4.9-13.2,4.6 c-1-1.1-13.5-38-13.5-39.7c0-2.1,17.4-9.7,29.2-12.8c30.3-8,66.1-4.5,88.3,8.6c18.5,10.8,31.2,29.8,32.4,48.6 c0.3,5.6-0.1,12.9-1,16.1c-3.8,14.2-16.3,25.8-36.1,34c-5.8,2.4-15.2,6.3-21.1,8.7c-13.3,5.5-20.2,11.2-20.2,16.7 c0,5.2,5.9,12.1,12.1,14c8.6,2.9,28.8,1,43.8-3.9c9.1-2.9,13.3-3.8,13.6-2.7c1.5,4.2,13.2,35.7,14,37.8c0.7,2-1,2.9-10.4,5.9 c-6.2,2-15.3,4.2-20.1,5.1C1082.7,10124.7,1056.8,10124.4,1045.8,10122.1z"></path>
-                  <path class="st1" fill="#010101" d="M538.1,10112.7c-1-3.4-42-93.5-67-147.4c-8-17.5-14.3-32.1-13.9-32.7c0.4-0.4,10.1-0.7,21.3-0.7 c14.9,0,21.1,0.4,22,1.8c0.7,0.8,4.6,9.4,8.8,19l7.4,17.1h30.6c17,0,30.7-0.4,30.7-1c0-1.1,3.5-23.4,4.9-32.3l0.8-4.6h24.7h24.6 l-0.7,3.2c-0.6,1.7-5.1,22.3-10.1,45.9c-5.2,23.6-12.1,55.7-15.6,71.6s-8,36.5-10,46l-3.8,17.1h-27 C539.4,10115.8,539.1,10115.8,538.1,10112.7z M561.4,10065.3c0-4.2,9.1-54,10.5-57.8c0.7-1.8-2-2.1-19.2-1.4 c-11.1,0.3-20.2,0.7-20.4,0.8c-0.8,0.7,27.1,63.7,27.9,63C561,10069.6,561.4,10067.5,561.4,10065.3z"></path>
-                  <path class="st1" fill="#010101" d="M669.5,10115.5c0-0.3-5.6-40.3-12.6-88.9c-6.9-48.6-12.6-89.7-12.6-91.5c0-3.2,0-3.2,21.8-3.2h21.6l0.7,4.6 c0.4,2.4,2.1,14,3.7,25.6c1.5,11.7,3.2,22.7,3.7,25l0.8,3.8h13.6c36.9,0,60.6,8,77.2,26.1c12.4,13.5,17.8,29.8,16.7,49.4 c-1.4,23.6-14.5,38.3-41.3,45.9c-6.7,2-16.3,2.7-50.7,3.1C688.6,10115.8,669.5,10115.8,669.5,10115.5z M746.7,10071.9 c8.6-4.2,11-10.4,8.6-21.5c-3.4-15-15.7-21.6-40.3-21.6h-12.6l2.9,20.8c1.7,11.4,3.5,21.8,4.1,23 C711.6,10077.5,736.3,10077.1,746.7,10071.9z"></path>
-                  <path class="st1" fill="#010101" d="M825.2,10115.5c-0.8-2.7-25.8-181.8-25.6-182.5c0.3-0.7,10.5-1.1,22.7-1.1h22.2l3.1,23.6 c5.6,42.3,4.9,39.6,14.5,49.4l8.4,8.7l4.2-9c2.2-4.9,7.6-16.7,11.7-26.4c4.2-9.7,10.4-23.9,13.9-31.6l6.5-14l26.7-0.4 c14.6-0.1,26.7,0.1,26.7,0.7c0,0.4-9.4,19-20.9,41c-11.4,22-23.4,46-26.7,53.2l-5.9,13.2l10,11c5.3,6,21.9,22.5,36.5,36.5 c14.7,14,26.7,26.1,26.7,26.8s-11.7,1.3-25.8,1.3h-25.8l-22.9-24.3c-12.6-13.2-27.7-29.3-33.4-35.8c-5.8-6.3-10.7-11.4-11-11.1 c-0.4,0.6,6.7,54.8,8.7,66.7l0.8,4.5h-22.6C835.5,10115.8,825.3,10115.7,825.2,10115.5z"></path>
-                  <path class="st0" fill="#325BAA" d="M1220.5,10068.9c-8.8-2.8-16.3-7-23.4-13.5c-6.3-5.5-6.7-5.6-6.7-2.5c0.1,1.7,0.7,5.9,1.3,9.3l1.1,5.9h-23.6 h-23.7v-3.4c0-1.8-4.1-32.1-9.1-67.4c-5.1-35.1-9.1-64.2-9.1-64.3c0-0.3,11.4-0.3,25.3,0c17.4,0.3,25.3,0.8,25.3,2 c0,3.1,7.2,58.1,8.6,66.3c2.9,17,10.1,24.7,22.6,24.7c5.5,0,7-0.6,10.1-4.4c4.9-5.8,4.8-10.4-1.3-51.7c-2.7-18.4-4.9-34.3-4.9-35 c0-1,8.4-1.7,24.6-2c13.5-0.3,24.6-0.1,24.6,0.1c0,0.4,2.2,17.4,5.1,37.9c5.3,40.7,7.3,47.5,15.2,52.2c6,3.7,13.8,3.5,18.4-0.4 c7.2-6.3,7-12.2-1.4-67.1c-2-12.5-3.5-22.9-3.5-23c0,0,11.4,0,25.3,0.3l25.1,0.4l0.7,4.5c4.1,26.4,10.7,84.1,10.7,93.1 c0,12.8-1.5,18.4-7.2,26.8c-12.6,18.4-49,17-70.8-2.7l-7-6.5l-3.5,6.5c-3.8,7.2-10.1,12.1-18.1,14.3 C1244,10071.5,1227.4,10071,1220.5,10068.9z"></path>
-                  <path class="st0" fill="#325BAA" d="M1426.2,10069.3c-5.1-0.6-13.6-2.2-19.2-3.5l-10-2.4l-1.5-11.4c-2.8-22.9-2.9-23.6-0.6-22.7 c7,2.8,32,6.6,43,6.6c14.3,0,19.7-1.4,21.9-5.6c2.2-3.9,1.8-9.5-0.6-10.5c-1.1-0.4-11.4-1.8-22.7-2.9 c-39.9-4.4-57.7-14.5-65.7-37.1c-2.9-8.4-2.7-23.3,0.6-30.5c6.7-14.7,28.9-23.2,50-18.8c10.4,2.1,17.7,6.2,26,14.6 c3.4,3.5,6.6,6.5,7.2,6.5s0.6-2.1-0.1-4.5c-0.6-2.5-1.4-6.9-1.8-9.5l-0.7-4.9l23,0.4c12.6,0.3,23,0.7,23,1 c0,0.3,2.5,19.4,5.6,42.3c7.9,58.7,7.4,67.8-3.2,78.9C1487.7,10068.2,1459.6,10073.6,1426.2,10069.3z M1455.6,9984.3 c-2.4-12.5-10.4-19.1-23.6-19.2c-9.7-0.1-15.6,3.1-15.6,8.4c0,8.7,6.2,13.1,22.3,15.3C1458.1,9991.6,1457,9992,1455.6,9984.3z"></path>
-                  <path class="st0" fill="#325BAA" d="M1581.3,10070c-21.1-3.4-38.7-13.5-46.6-26.8c-4.8-8.3-6-21.8-2.7-30.5c4.5-11.9,14.9-19.1,40-27.7 c13.3-4.5,17-7.2,17-12.1c0-2.7-1.4-3.9-6.5-6.3c-8.6-3.7-16.7-2.7-38.2,4.6c-8.8,3.1-16.3,5.5-16.4,5.2 c-0.6-0.7-4.8-19.5-6.2-27.8c-1.7-9.4-1.3-9.8,14-14c39.4-10.5,76.2-4.4,95.2,16.1c8.1,8.8,11.8,17.5,11.9,28.2 c0,17.7-10.2,27.2-39.7,37.2c-14.7,5.1-18.4,7.3-18.4,11.8c0,8.7,14.3,10.1,38.6,3.5c8.4-2.2,15.7-3.7,16.3-3.1 c1,1.1,7.3,34.1,6.6,34.8c-0.3,0.1-5.2,1.7-11,3.4c-8,2.2-15.3,3.1-30.2,3.5C1594.4,10070.5,1583.7,10070.3,1581.3,10070z"></path>
-                </g>
-              </g>
-              <g>
-                <path class="st2" fill="#3262AE" d="M14.7,6.7c-0.2,0.1-0.3,0.2-0.3,0.4c0,0.2,0.2,0.6,1,1.8c0.5,0.9,1,1.6,1,1.7c0,0-0.2,0.2-0.5,0.4 c-0.3,0.2-0.8,0.6-1.2,1c-1.8,1.8-2.7,3.9-2.9,6.6l0,0.7h10.5h10.5l0-0.8c-0.1-2.1-0.8-4-2.1-5.6c-0.5-0.6-1.3-1.4-2-1.8 c-0.7-0.5-0.7-0.4-0.5-0.6c0.1-0.1,0.4-0.6,0.7-1.1c0.3-0.5,0.7-1.2,0.9-1.4c0.3-0.5,0.4-0.8,0.2-1c-0.1-0.2-0.5-0.2-0.7-0.1 c-0.1,0.1-1.7,2.5-2,3.1c-0.1,0.2-0.1,0.2-1-0.1C25,9.2,23.8,9,22.2,9c-0.6,0-1.3,0-1.7,0.1c-0.8,0.1-2,0.5-2.7,0.8 c-0.4,0.2-0.5,0.2-0.6,0.2c0,0-0.5-0.8-1-1.6c-0.5-0.8-0.9-1.6-1-1.6C15.2,6.7,14.9,6.6,14.7,6.7z M18.2,13.7 c0.8,0.5,0.6,1.7-0.4,1.8c-1,0.1-1.4-1.3-0.5-1.8C17.6,13.5,17.9,13.5,18.2,13.7z M27.1,13.6c0.7,0.3,0.7,1.3,0,1.7 c-0.3,0.2-0.6,0.2-0.9,0c-0.3-0.2-0.5-0.4-0.5-0.8C25.7,13.8,26.4,13.3,27.1,13.6z"></path>
-                <path class="st2" fill="#3262AE" d="M11.8,20.6c0,0,0,1,0,2.2l0,2.2l-1.8,0l-1.8,0l-0.1,0.2C8,25.4,8,25.5,8,25.7c0,0.2-0.3-0.1,9.1,8.9 c1.6,1.6,3.3,3.2,3.7,3.6c1.1,1,1.1,1.1,1.4,1.1c0.3,0,0.1,0.1,2.8-2.4c0.9-0.8,2.9-2.8,4.6-4.4c6-5.8,6.8-6.5,6.9-6.7 c0.1-0.2,0.1-0.4-0.1-0.6c-0.1-0.1-0.3-0.1-1.9-0.1h-1.8v-2.3v-2.3H22.3C16.5,20.6,11.8,20.6,11.8,20.6z"></path>
-                <path class="st2" fill="#3262AE" d="M32.9,3.1H11.4C7.3,3.1,4,6.4,4,10.5V32c0,4.1,3.3,7.4,7.4,7.4h8.7c-0.6-0.6-1.6-1.5-2.5-2.4h-3.7 c-4.1,0-7.4-3.3-7.4-7.4V13c0-4.1,3.3-7.4,7.4-7.4h16.6c4.1,0,7.4,3.3,7.4,7.4v16.6c0,4.1-3.3,7.4-7.4,7.4h-3.2 c-0.8,0.7-1.4,1.4-1.8,1.7c-0.3,0.3-0.5,0.5-0.7,0.7h8.2c4.1,0,7.4-3.3,7.4-7.4V10.5C40.3,6.4,37,3.1,32.9,3.1z"></path>
-              </g>
-            </svg>
-          </a>
-        </div>
-        <nav class="nav-links">
-          <a href="#apps">Apps</a>
-          <a href="#games">Games</a>
-          <a href="#trust">Why us</a>
-          <a href="#process">Process</a>
-          <a href="https://apksmash.com/en/category/apps/">All Apps</a>
-          <a href="https://apksmash.com/en/contact-us/" class="btn-outline">
-            <i class="fa-regular fa-envelope"></i> Contact </a>
-        </nav>
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Yacine TV",
+            "applicationCategory": "Entertainment",
+            "operatingSystem": "Android",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "version": "3.2",
+            "fileSize": "8.40 MB"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Exness Trade: Online Trading",
+            "applicationCategory": "Finance",
+            "operatingSystem": "Android",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "version": "3.64.8",
+            "fileSize": "78.41 MB"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Microsoft Teams",
+            "applicationCategory": "Business",
+            "operatingSystem": "Android",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "version": "1416/1.0.0.2025022204",
+            "fileSize": "200.08 MB"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- HEADER (with your actual logo SVG, no span) -->
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="logo">
+      <a href="https://apksmash.com/en/" aria-label="APKSmash homepage">
+        <!-- Your logo SVG (exact copy from your site) -->
+        <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 186.2 42.5" style="enable-background:new 0 0 186.2 42.5; height:40px;" space="preserve">
+          <g>
+            <g transform="translate(0.000000,1024.000000) scale(0.100000,-0.100000)">
+              <path class="st0" fill="#325BAA" d="M1672,10041.8c-6.5-46.2-12.5-89.4-13.5-96.2l-1.7-12.2l25-0.4l25.1-0.4l0.7,5.6c0.4,3.1,2.2,18.7,4.2,34.7 c2,15.9,4.5,32,5.6,35.8c2.7,8.8,9.7,15.9,17,16.8c12.1,1.5,18-4.6,17.8-18.4c-0.1-7.3-7.7-63.5-9.7-71.7 c-0.7-2.8-0.1-2.8,25.1-2.4l25.7,0.4l1.8,14.3c1,7.9,3.7,27.7,5.9,43.8c6.6,45.5,5.1,59.4-7.7,70.5c-6.7,6-13.8,8-27.5,8 c-13.8-0.1-24.7-3.5-34.1-10.4c-4.2-3.1-6-3.8-6.3-2.4c-0.1,1,1.5,15.9,3.9,33.1c2.2,17.1,4.2,32.1,4.2,33.3c0,1.7-4.1,2-25,2 h-24.8L1672,10041.8z"></path>
+              <path class="st0" fill="#325BAA" d="M1045.8,10122.1c-34.1-6.9-55-25.7-58.8-52.9c-2.4-17.4,3.5-33.8,15.7-43.7c7.2-5.9,16.8-11,33.3-17.1 c16.7-6.5,23-9.8,26.5-14.2c8.3-10.5-1.4-20.6-21.5-22.6c-10.4-1-25.3,2.5-44.4,10.2c-7,2.8-12.9,4.9-13.2,4.6 c-1-1.1-13.5-38-13.5-39.7c0-2.1,17.4-9.7,29.2-12.8c30.3-8,66.1-4.5,88.3,8.6c18.5,10.8,31.2,29.8,32.4,48.6 c0.3,5.6-0.1,12.9-1,16.1c-3.8,14.2-16.3,25.8-36.1,34c-5.8,2.4-15.2,6.3-21.1,8.7c-13.3,5.5-20.2,11.2-20.2,16.7 c0,5.2,5.9,12.1,12.1,14c8.6,2.9,28.8,1,43.8-3.9c9.1-2.9,13.3-3.8,13.6-2.7c1.5,4.2,13.2,35.7,14,37.8c0.7,2-1,2.9-10.4,5.9 c-6.2,2-15.3,4.2-20.1,5.1C1082.7,10124.7,1056.8,10124.4,1045.8,10122.1z"></path>
+              <path class="st1" fill="#010101" d="M538.1,10112.7c-1-3.4-42-93.5-67-147.4c-8-17.5-14.3-32.1-13.9-32.7c0.4-0.4,10.1-0.7,21.3-0.7 c14.9,0,21.1,0.4,22,1.8c0.7,0.8,4.6,9.4,8.8,19l7.4,17.1h30.6c17,0,30.7-0.4,30.7-1c0-1.1,3.5-23.4,4.9-32.3l0.8-4.6h24.7h24.6 l-0.7,3.2c-0.6,1.7-5.1,22.3-10.1,45.9c-5.2,23.6-12.1,55.7-15.6,71.6s-8,36.5-10,46l-3.8,17.1h-27 C539.4,10115.8,539.1,10115.8,538.1,10112.7z M561.4,10065.3c0-4.2,9.1-54,10.5-57.8c0.7-1.8-2-2.1-19.2-1.4 c-11.1,0.3-20.2,0.7-20.4,0.8c-0.8,0.7,27.1,63.7,27.9,63C561,10069.6,561.4,10067.5,561.4,10065.3z"></path>
+              <path class="st1" fill="#010101" d="M669.5,10115.5c0-0.3-5.6-40.3-12.6-88.9c-6.9-48.6-12.6-89.7-12.6-91.5c0-3.2,0-3.2,21.8-3.2h21.6l0.7,4.6 c0.4,2.4,2.1,14,3.7,25.6c1.5,11.7,3.2,22.7,3.7,25l0.8,3.8h13.6c36.9,0,60.6,8,77.2,26.1c12.4,13.5,17.8,29.8,16.7,49.4 c-1.4,23.6-14.5,38.3-41.3,45.9c-6.7,2-16.3,2.7-50.7,3.1C688.6,10115.8,669.5,10115.8,669.5,10115.5z M746.7,10071.9 c8.6-4.2,11-10.4,8.6-21.5c-3.4-15-15.7-21.6-40.3-21.6h-12.6l2.9,20.8c1.7,11.4,3.5,21.8,4.1,23 C711.6,10077.5,736.3,10077.1,746.7,10071.9z"></path>
+              <path class="st1" fill="#010101" d="M825.2,10115.5c-0.8-2.7-25.8-181.8-25.6-182.5c0.3-0.7,10.5-1.1,22.7-1.1h22.2l3.1,23.6 c5.6,42.3,4.9,39.6,14.5,49.4l8.4,8.7l4.2-9c2.2-4.9,7.6-16.7,11.7-26.4c4.2-9.7,10.4-23.9,13.9-31.6l6.5-14l26.7-0.4 c14.6-0.1,26.7,0.1,26.7,0.7c0,0.4-9.4,19-20.9,41c-11.4,22-23.4,46-26.7,53.2l-5.9,13.2l10,11c5.3,6,21.9,22.5,36.5,36.5 c14.7,14,26.7,26.1,26.7,26.8s-11.7,1.3-25.8,1.3h-25.8l-22.9-24.3c-12.6-13.2-27.7-29.3-33.4-35.8c-5.8-6.3-10.7-11.4-11-11.1 c-0.4,0.6,6.7,54.8,8.7,66.7l0.8,4.5h-22.6C835.5,10115.8,825.3,10115.7,825.2,10115.5z"></path>
+              <path class="st0" fill="#325BAA" d="M1220.5,10068.9c-8.8-2.8-16.3-7-23.4-13.5c-6.3-5.5-6.7-5.6-6.7-2.5c0.1,1.7,0.7,5.9,1.3,9.3l1.1,5.9h-23.6 h-23.7v-3.4c0-1.8-4.1-32.1-9.1-67.4c-5.1-35.1-9.1-64.2-9.1-64.3c0-0.3,11.4-0.3,25.3,0c17.4,0.3,25.3,0.8,25.3,2 c0,3.1,7.2,58.1,8.6,66.3c2.9,17,10.1,24.7,22.6,24.7c5.5,0,7-0.6,10.1-4.4c4.9-5.8,4.8-10.4-1.3-51.7c-2.7-18.4-4.9-34.3-4.9-35 c0-1,8.4-1.7,24.6-2c13.5-0.3,24.6-0.1,24.6,0.1c0,0.4,2.2,17.4,5.1,37.9c5.3,40.7,7.3,47.5,15.2,52.2c6,3.7,13.8,3.5,18.4-0.4 c7.2-6.3,7-12.2-1.4-67.1c-2-12.5-3.5-22.9-3.5-23c0,0,11.4,0,25.3,0.3l25.1,0.4l0.7,4.5c4.1,26.4,10.7,84.1,10.7,93.1 c0,12.8-1.5,18.4-7.2,26.8c-12.6,18.4-49,17-70.8-2.7l-7-6.5l-3.5,6.5c-3.8,7.2-10.1,12.1-18.1,14.3 C1244,10071.5,1227.4,10071,1220.5,10068.9z"></path>
+              <path class="st0" fill="#325BAA" d="M1426.2,10069.3c-5.1-0.6-13.6-2.2-19.2-3.5l-10-2.4l-1.5-11.4c-2.8-22.9-2.9-23.6-0.6-22.7 c7,2.8,32,6.6,43,6.6c14.3,0,19.7-1.4,21.9-5.6c2.2-3.9,1.8-9.5-0.6-10.5c-1.1-0.4-11.4-1.8-22.7-2.9 c-39.9-4.4-57.7-14.5-65.7-37.1c-2.9-8.4-2.7-23.3,0.6-30.5c6.7-14.7,28.9-23.2,50-18.8c10.4,2.1,17.7,6.2,26,14.6 c3.4,3.5,6.6,6.5,7.2,6.5s0.6-2.1-0.1-4.5c-0.6-2.5-1.4-6.9-1.8-9.5l-0.7-4.9l23,0.4c12.6,0.3,23,0.7,23,1 c0,0.3,2.5,19.4,5.6,42.3c7.9,58.7,7.4,67.8-3.2,78.9C1487.7,10068.2,1459.6,10073.6,1426.2,10069.3z M1455.6,9984.3 c-2.4-12.5-10.4-19.1-23.6-19.2c-9.7-0.1-15.6,3.1-15.6,8.4c0,8.7,6.2,13.1,22.3,15.3C1458.1,9991.6,1457,9992,1455.6,9984.3z"></path>
+              <path class="st0" fill="#325BAA" d="M1581.3,10070c-21.1-3.4-38.7-13.5-46.6-26.8c-4.8-8.3-6-21.8-2.7-30.5c4.5-11.9,14.9-19.1,40-27.7 c13.3-4.5,17-7.2,17-12.1c0-2.7-1.4-3.9-6.5-6.3c-8.6-3.7-16.7-2.7-38.2,4.6c-8.8,3.1-16.3,5.5-16.4,5.2 c-0.6-0.7-4.8-19.5-6.2-27.8c-1.7-9.4-1.3-9.8,14-14c39.4-10.5,76.2-4.4,95.2,16.1c8.1,8.8,11.8,17.5,11.9,28.2 c0,17.7-10.2,27.2-39.7,37.2c-14.7,5.1-18.4,7.3-18.4,11.8c0,8.7,14.3,10.1,38.6,3.5c8.4-2.2,15.7-3.7,16.3-3.1 c1,1.1,7.3,34.1,6.6,34.8c-0.3,0.1-5.2,1.7-11,3.4c-8,2.2-15.3,3.1-30.2,3.5C1594.4,10070.5,1583.7,10070.3,1581.3,10070z"></path>
+            </g>
+          </g>
+          <g>
+            <path class="st2" fill="#3262AE" d="M14.7,6.7c-0.2,0.1-0.3,0.2-0.3,0.4c0,0.2,0.2,0.6,1,1.8c0.5,0.9,1,1.6,1,1.7c0,0-0.2,0.2-0.5,0.4 c-0.3,0.2-0.8,0.6-1.2,1c-1.8,1.8-2.7,3.9-2.9,6.6l0,0.7h10.5h10.5l0-0.8c-0.1-2.1-0.8-4-2.1-5.6c-0.5-0.6-1.3-1.4-2-1.8 c-0.7-0.5-0.7-0.4-0.5-0.6c0.1-0.1,0.4-0.6,0.7-1.1c0.3-0.5,0.7-1.2,0.9-1.4c0.3-0.5,0.4-0.8,0.2-1c-0.1-0.2-0.5-0.2-0.7-0.1 c-0.1,0.1-1.7,2.5-2,3.1c-0.1,0.2-0.1,0.2-1-0.1C25,9.2,23.8,9,22.2,9c-0.6,0-1.3,0-1.7,0.1c-0.8,0.1-2,0.5-2.7,0.8 c-0.4,0.2-0.5,0.2-0.6,0.2c0,0-0.5-0.8-1-1.6c-0.5-0.8-0.9-1.6-1-1.6C15.2,6.7,14.9,6.6,14.7,6.7z M18.2,13.7 c0.8,0.5,0.6,1.7-0.4,1.8c-1,0.1-1.4-1.3-0.5-1.8C17.6,13.5,17.9,13.5,18.2,13.7z M27.1,13.6c0.7,0.3,0.7,1.3,0,1.7 c-0.3,0.2-0.6,0.2-0.9,0c-0.3-0.2-0.5-0.4-0.5-0.8C25.7,13.8,26.4,13.3,27.1,13.6z"></path>
+            <path class="st2" fill="#3262AE" d="M11.8,20.6c0,0,0,1,0,2.2l0,2.2l-1.8,0l-1.8,0l-0.1,0.2C8,25.4,8,25.5,8,25.7c0,0.2-0.3-0.1,9.1,8.9 c1.6,1.6,3.3,3.2,3.7,3.6c1.1,1,1.1,1.1,1.4,1.1c0.3,0,0.1,0.1,2.8-2.4c0.9-0.8,2.9-2.8,4.6-4.4c6-5.8,6.8-6.5,6.9-6.7 c0.1-0.2,0.1-0.4-0.1-0.6c-0.1-0.1-0.3-0.1-1.9-0.1h-1.8v-2.3v-2.3H22.3C16.5,20.6,11.8,20.6,11.8,20.6z"></path>
+            <path class="st2" fill="#3262AE" d="M32.9,3.1H11.4C7.3,3.1,4,6.4,4,10.5V32c0,4.1,3.3,7.4,7.4,7.4h8.7c-0.6-0.6-1.6-1.5-2.5-2.4h-3.7 c-4.1,0-7.4-3.3-7.4-7.4V13c0-4.1,3.3-7.4,7.4-7.4h16.6c4.1,0,7.4,3.3,7.4,7.4v16.6c0,4.1-3.3,7.4-7.4,7.4h-3.2 c-0.8,0.7-1.4,1.4-1.8,1.7c-0.3,0.3-0.5,0.5-0.7,0.7h8.2c4.1,0,7.4-3.3,7.4-7.4V10.5C40.3,6.4,37,3.1,32.9,3.1z"></path>
+          </g>
+        </svg>
+      </a>
+    </div>
+    <nav class="nav-links">
+      <a href="#apps">Apps</a>
+      <a href="#games">Games</a>
+      <a href="#trust">Why us</a>
+      <a href="#process">Process</a>
+      <a href="#" onclick="return false;">All Apps</a>
+      <a href="#" onclick="return false;" class="btn-outline"><i class="fa-regular fa-envelope"></i> Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO SECTION (without image) -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>Download Free <span class="highlight">Apps & Games</span> for Android</h1>
+      <p>Totally free and 100% safe. The latest updated APKs, expert‑reviewed. Discover the best apps and games for your device today.</p>
+      <div class="hero-buttons">
+        <a href="#apps" class="btn-primary"><i class="fa-solid fa-download"></i> Browse Apps</a>
+        <a href="#games" class="btn-secondary"><i class="fa-solid fa-gamepad"></i> Explore Games</a>
       </div>
-    </header>
-    <!-- HERO SECTION (with real tagline from your site) -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <h1>Download Free <span class="highlight">Apps & Games</span> for Android </h1>
-          <p>Totally free and 100% safe. The latest updated APKs, expert‑reviewed. Discover the best apps and games for your device today.</p>
-          <div class="hero-buttons">
-            <a href="#apps" class="btn-primary">
-              <i class="fa-solid fa-download"></i> Browse Apps </a>
-            <a href="https://apksmash.com/en/category/games/" class="btn-secondary">
-              <i class="fa-solid fa-gamepad"></i> Explore Games </a>
-          </div>
-          <div style="margin-top: 2rem; color:#475569;">
-            <i class="fa-solid fa-shield"></i> 100% safe &nbsp;&nbsp; <i class="fa-regular fa-clock"></i> Daily updates &nbsp;&nbsp; <i class="fa-regular fa-star"></i> 1M+ downloads
-          </div>
-        </div>
-        <div class="hero-image">
-          <!-- Using your actual OG image as hero visual -->
-          <img src="https://apksmash.com/wp-content/uploads/2026/01/Untitled-1-png.webp" alt="APKSmash - safe Android apps">
-        </div>
+      <div style="margin-top: 2rem; color:#475569;">
+        <i class="fa-solid fa-shield"></i> 100% safe &nbsp;&nbsp; <i class="fa-regular fa-clock"></i> Daily updates &nbsp;&nbsp; <i class="fa-regular fa-star"></i> 1M+ downloads
       </div>
-    </section>
-    <!-- FEATURED APPS (real apps from your site) -->
-    <section id="apps" class="container section-pad">
-      <h2 class="section-title">Popular <span class="highlight">Apps</span>
-      </h2>
-      <p class="section-sub">Hand‑picked, updated regularly, and 100% safe.</p>
-      <div class="apps-grid">
-        <!-- App 1: Muka Downloader -->
-        <div class="app-card">
-          <div class="app-img">
-            <img src="https://apksmash.com/wp-content/uploads/2026/01/muka-downloader-thumbnail-150x150.png" alt="Muka Downloader" loading="lazy">
-          </div>
-          <h3>Muka Downloader</h3>
-          <div class="app-meta">v1.4.3.1</div>
-          <div class="app-size">18.16 MB</div>
-          <a href="https://muka-downloader.apksmash.com/en/" class="btn-primary" style="margin-top:1rem; display:inline-block;">View</a>
-        </div>
-        <!-- App 2: Yacine TV -->
-        <div class="app-card">
-          <div class="app-img">
-            <img src="https://apksmash.com/wp-content/uploads/2026/01/YacineTV-APP-apk-for-android-150x150.png" alt="Yacine TV">
-          </div>
-          <h3>Yacine TV</h3>
-          <div class="app-meta">v3.2</div>
-          <div class="app-size">8.40 MB</div>
-          <a href="https://yacine-tv.apksmash.com/en/" class="btn-primary" style="margin-top:1rem; display:inline-block;">View</a>
-        </div>
-        <!-- App 3: Exness Trade -->
-        <div class="app-card">
-          <div class="app-img">
-            <img src="https://apksmash.com/wp-content/uploads/2026/01/exness-trade-online-trading-thumbnail-150x150.png" alt="Exness Trade">
-          </div>
-          <h3>Exness Trade</h3>
-          <div class="app-meta">v3.64.8</div>
-          <div class="app-size">78.41 MB</div>
-          <a href="https://exness-apk.apksmash.com/en/" class="btn-primary" style="margin-top:1rem; display:inline-block;">View</a>
-        </div>
-        <!-- App 4: Microsoft Teams -->
-        <div class="app-card">
-          <div class="app-img">
-            <img src="https://apksmash.com/wp-content/uploads/2026/01/microsoft-teams-thumbnail-150x150.png" alt="Microsoft Teams">
-          </div>
-          <h3>Microsoft Teams</h3>
-          <div class="app-meta">v1416/1.0.0.2025022204</div>
-          <div class="app-size">200.08 MB</div>
-          <a href="https://microsoft-teams.apksmash.com/en/" class="btn-primary" style="margin-top:1rem; display:inline-block;">View</a>
-        </div>
-        <!-- App 5: InstaPro -->
-        <div class="app-card">
-          <div class="app-img">
-            <img src="https://apksmash.com/wp-content/uploads/2025/12/instapro-thumbnail-150x150.png" alt="InstaPro">
-          </div>
-          <h3>InstaPro</h3>
-          <div class="app-meta">v397.0.0.46.81</div>
-          <div class="app-size">143.46 MB</div>
-          <a href="https://instapro.apksmash.com/en/" class="btn-primary" style="margin-top:1rem; display:inline-block;">View</a>
-        </div>
-        <!-- App 6: CapCut -->
-        <div class="app-card">
-          <div class="app-img">
-            <img src="https://apksmash.com/wp-content/uploads/2025/12/capcut-video-editor-thumbnail-150x150.png" alt="CapCut">
-          </div>
-          <h3>CapCut</h3>
-          <div class="app-meta">v16.3.1</div>
-          <div class="app-size">186.31 MB</div>
-          <a href="https://capcut-video-editor.apksmash.com/en/" class="btn-primary" style="margin-top:1rem; display:inline-block;">View</a>
-        </div>
-        <!-- App 7: Kling AI -->
-        <div class="app-card">
-          <div class="app-img">
-            <img src="https://apksmash.com/wp-content/uploads/2025/12/kling-ai-ai-imagevideo-maker-thumbnail-150x150.png" alt="Kling AI">
-          </div>
-          <h3>Kling AI</h3>
-          <div class="app-meta">v2.11.20.246</div>
-          <div class="app-size">120.89 MB</div>
-          <a href="https://kling-ai.apksmash.com/en/" class="btn-primary" style="margin-top:1rem; display:inline-block;">View</a>
-        </div>
-        <!-- App 8: SuperVPN -->
-        <div class="app-card">
-          <div class="app-img">
-            <img src="https://apksmash.com/wp-content/uploads/2025/12/supervpn-fast-vpn-client-thumbnail-150x150.png" alt="SuperVPN">
-          </div>
-          <h3>SuperVPN</h3>
-          <div class="app-meta">v3.1.0</div>
-          <div class="app-size">29.14 MB</div>
-          <a href="https://supervpn-fast-vpn-client.apksmash.com/en/" class="btn-primary" style="margin-top:1rem; display:inline-block;">View</a>
-        </div>
+    </div>
+    <div class="hero-image">
+      <i class="fas fa-mobile-alt"></i>
+      <div style="font-size: 1.5rem; margin-top: 1rem;">Safe APKs</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED APPS (no images, just icons) -->
+<section id="apps" class="container section-pad">
+  <h2 class="section-title">Popular <span class="highlight">Apps</span></h2>
+  <p class="section-sub">Hand‑picked, updated regularly, and 100% safe.</p>
+  <div class="apps-grid">
+    <!-- App 1: Muka Downloader -->
+    <div class="app-card">
+      <div class="app-icon"><i class="fas fa-download"></i></div>
+      <h3>Muka Downloader</h3>
+      <div class="app-meta">v1.4.3.1</div>
+      <div class="app-size">18.16 MB</div>
+    </div>
+    <!-- App 2: Yacine TV -->
+    <div class="app-card">
+      <div class="app-icon"><i class="fas fa-tv"></i></div>
+      <h3>Yacine TV</h3>
+      <div class="app-meta">v3.2</div>
+      <div class="app-size">8.40 MB</div>
+    </div>
+    <!-- App 3: Exness Trade -->
+    <div class="app-card">
+      <div class="app-icon"><i class="fas fa-chart-line"></i></div>
+      <h3>Exness Trade</h3>
+      <div class="app-meta">v3.64.8</div>
+      <div class="app-size">78.41 MB</div>
+    </div>
+    <!-- App 4: Microsoft Teams -->
+    <div class="app-card">
+      <div class="app-icon"><i class="fab fa-microsoft"></i></div>
+      <h3>Microsoft Teams</h3>
+      <div class="app-meta">v1416/1.0.0.2025022204</div>
+      <div class="app-size">200.08 MB</div>
+    </div>
+    <!-- App 5: InstaPro -->
+    <div class="app-card">
+      <div class="app-icon"><i class="fab fa-instagram"></i></div>
+      <h3>InstaPro</h3>
+      <div class="app-meta">v397.0.0.46.81</div>
+      <div class="app-size">143.46 MB</div>
+    </div>
+    <!-- App 6: CapCut -->
+    <div class="app-card">
+      <div class="app-icon"><i class="fas fa-video"></i></div>
+      <h3>CapCut</h3>
+      <div class="app-meta">v16.3.1</div>
+      <div class="app-size">186.31 MB</div>
+    </div>
+    <!-- App 7: Kling AI -->
+    <div class="app-card">
+      <div class="app-icon"><i class="fas fa-robot"></i></div>
+      <h3>Kling AI</h3>
+      <div class="app-meta">v2.11.20.246</div>
+      <div class="app-size">120.89 MB</div>
+    </div>
+    <!-- App 8: SuperVPN -->
+    <div class="app-card">
+      <div class="app-icon"><i class="fas fa-lock"></i></div>
+      <h3>SuperVPN</h3>
+      <div class="app-meta">v3.1.0</div>
+      <div class="app-size">29.14 MB</div>
+    </div>
+  </div>
+  <div style="text-align: center; margin-top: 3rem;">
+    <a href="#" onclick="return false;" class="btn-primary" style="background: white; color: #325baa; border:2px solid #325baa; box-shadow: none;">View All Apps <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<!-- FEATURED GAMES (no images, just icons) -->
+<section id="games" class="container section-pad" style="background: #f9fafc;">
+  <h2 class="section-title">Popular <span class="highlight">Games</span></h2>
+  <p class="section-sub">Top Android games, updated to the latest versions.</p>
+  <div class="apps-grid">
+    <!-- Game 1: Roblox -->
+    <div class="app-card">
+      <div class="app-icon"><i class="fas fa-cube"></i></div>
+      <h3>Roblox</h3>
+      <div class="app-meta">v2.704.1060</div>
+      <div class="app-size">480.3 MB</div>
+    </div>
+    <!-- Game 2: Mobile Legends -->
+    <div class="app-card">
+      <div class="app-icon"><i class="fas fa-fist-raised"></i></div>
+      <h3>Mobile Legends</h3>
+      <div class="app-meta">v2.1.41.11465</div>
+      <div class="app-size">184.04 MB</div>
+    </div>
+    <!-- Game 3: Free Fire India -->
+    <div class="app-card">
+      <div class="app-icon"><i class="fas fa-fire"></i></div>
+      <h3>Free Fire India</h3>
+      <div class="app-meta">v1.119.1</div>
+      <div class="app-size">96.70 MB</div>
+    </div>
+    <!-- Game 4: eFootball -->
+    <div class="app-card">
+      <div class="app-icon"><i class="fas fa-futbol"></i></div>
+      <h3>eFootball™</h3>
+      <div class="app-meta">v10.2.1</div>
+      <div class="app-size">2.4 GB</div>
+    </div>
+    <!-- Game 5: My Supermarket Simulator -->
+    <div class="app-card">
+      <div class="app-icon"><i class="fas fa-cash-register"></i></div>
+      <h3>My Supermarket Simulator</h3>
+      <div class="app-meta">v1.25.0</div>
+      <div class="app-size">139.64 MB</div>
+    </div>
+    <!-- Game 6: Hill Climb Racing -->
+    <div class="app-card">
+      <div class="app-icon"><i class="fas fa-mountain"></i></div>
+      <h3>Hill Climb Racing</h3>
+      <div class="app-meta">v1.67.6</div>
+      <div class="app-size">150.58 MB</div>
+    </div>
+  </div>
+  <div style="text-align: center; margin-top: 3rem;">
+    <a href="#" onclick="return false;" class="btn-primary" style="background: white; color: #325baa; border:2px solid #325baa; box-shadow: none;">View All Games <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<!-- TRUST BADGES (based on your site's claims) -->
+<section id="trust" class="section-pad" style="background: #f0f4fa;">
+  <div class="container">
+    <h2 class="section-title">Why <span class="highlight">APKSmash</span> is trusted</h2>
+    <p class="section-sub">We put safety and transparency first.</p>
+    <div class="trust-grid">
+      <div class="trust-item">
+        <i class="fa-solid fa-shield-halved"></i>
+        <h3>100% Safe</h3>
+        <p>All APKs are scanned and verified – no malware, no hidden ads.</p>
       </div>
-      <div style="text-align: center; margin-top: 3rem;">
-        <a href="https://apksmash.com/en/category/apps/" class="btn-primary" style="background: white; color: #325baa; border:2px solid #325baa; box-shadow: none;">View All Apps <i class="fa-solid fa-arrow-right"></i>
-        </a>
+      <div class="trust-item">
+        <i class="fa-solid fa-rotate"></i>
+        <h3>Daily Updates</h3>
+        <p>We upload the latest versions within 24 hours of release.</p>
       </div>
-    </section>
-    <!-- FEATURED GAMES (real games from your site) -->
-    <section id="games" class="container section-pad" style="background: #f9fafc;">
-      <h2 class="section-title">Popular <span class="highlight">Games</span>
-      </h2>
-      <p class="section-sub">Top Android games, updated to the latest versions.</p>
-      <div class="apps-grid">
-        <!-- Game 1: Roblox -->
-        <div class="app-card">
-          <div class="app-img">
-            <img src="https://apksmash.com/wp-content/uploads/2026/01/roblox-thumbnail-150x150.png" alt="Roblox">
-          </div>
-          <h3>Roblox</h3>
-          <div class="app-meta">v2.704.1060</div>
-          <div class="app-size">480.3 MB</div>
-          <a href="https://roblox.apksmash.com/en/" class="btn-primary" style="margin-top:1rem; display:inline-block;">Play</a>
-        </div>
-        <!-- Game 2: Mobile Legends -->
-        <div class="app-card">
-          <div class="app-img">
-            <img src="https://apksmash.com/wp-content/uploads/2026/01/mobile-legends-thumbnail-150x150.png" alt="Mobile Legends">
-          </div>
-          <h3>Mobile Legends</h3>
-          <div class="app-meta">v2.1.41.11465</div>
-          <div class="app-size">184.04 MB</div>
-          <a href="https://mobile-legends.apksmash.com/en/" class="btn-primary" style="margin-top:1rem; display:inline-block;">Play</a>
-        </div>
-        <!-- Game 3: Free Fire India -->
-        <div class="app-card">
-          <div class="app-img">
-            <img src="https://apksmash.com/wp-content/uploads/2025/12/free-fire-india-thumbnail-150x150.png" alt="Free Fire India">
-          </div>
-          <h3>Free Fire India</h3>
-          <div class="app-meta">v1.119.1</div>
-          <div class="app-size">96.70 MB</div>
-          <a href="https://free-fire-india.apksmash.com/en/" class="btn-primary" style="margin-top:1rem; display:inline-block;">Play</a>
-        </div>
-        <!-- Game 4: eFootball -->
-        <div class="app-card">
-          <div class="app-img">
-            <img src="https://apksmash.com/wp-content/uploads/2025/12/efootball-thumbnail-150x150.png" alt="eFootball">
-          </div>
-          <h3>eFootball™</h3>
-          <div class="app-meta">v10.2.1</div>
-          <div class="app-size">2.4 GB</div>
-          <a href="https://efootball.apksmash.com/en/" class="btn-primary" style="margin-top:1rem; display:inline-block;">Play</a>
-        </div>
-        <!-- Game 5: My Supermarket Simulator -->
-        <div class="app-card">
-          <div class="app-img">
-            <img src="https://apksmash.com/wp-content/uploads/2025/12/my-supermarket-simulator-3d-thumbnail-150x150.png" alt="Supermarket Simulator">
-          </div>
-          <h3>My Supermarket Simulator</h3>
-          <div class="app-meta">v1.25.0</div>
-          <div class="app-size">139.64 MB</div>
-          <a href="https://my-supermarket-simulator-3d.apksmash.com/en/" class="btn-primary" style="margin-top:1rem; display:inline-block;">Play</a>
-        </div>
-        <!-- Game 6: Hill Climb Racing -->
-        <div class="app-card">
-          <div class="app-img">
-            <img src="https://apksmash.com/wp-content/uploads/2025/12/hill-climb-racing-thumbnail-150x150.png" alt="Hill Climb Racing">
-          </div>
-          <h3>Hill Climb Racing</h3>
-          <div class="app-meta">v1.67.6</div>
-          <div class="app-size">150.58 MB</div>
-          <a href="https://hill-climb-racing.apksmash.com/en/" class="btn-primary" style="margin-top:1rem; display:inline-block;">Play</a>
-        </div>
+      <div class="trust-item">
+        <i class="fa-solid fa-hand-holding-heart"></i>
+        <h3>Totally Free</h3>
+        <p>No hidden costs, no premium memberships – just free downloads.</p>
       </div>
-      <div style="text-align: center; margin-top: 3rem;">
-        <a href="https://apksmash.com/en/category/games/" class="btn-primary" style="background: white; color: #325baa; border:2px solid #325baa; box-shadow: none;">View All Games <i class="fa-solid fa-arrow-right"></i>
-        </a>
+      <div class="trust-item">
+        <i class="fa-solid fa-users"></i>
+        <h3>1M+ Users</h3>
+        <p>Trusted by millions worldwide for their daily apps.</p>
       </div>
-    </section>
-    <!-- TRUST BADGES (based on your site's claims) -->
-    <section id="trust" class="section-pad" style="background: #f0f4fa;">
-      <div class="container">
-        <h2 class="section-title">Why <span class="highlight">APKSmash</span> is trusted </h2>
-        <p class="section-sub">We put safety and transparency first.</p>
-        <div class="trust-grid">
-          <div class="trust-item">
-            <i class="fa-solid fa-shield-halved"></i>
-            <h3>100% Safe</h3>
-            <p>All APKs are scanned and verified – no malware, no hidden ads.</p>
-          </div>
-          <div class="trust-item">
-            <i class="fa-solid fa-rotate"></i>
-            <h3>Daily Updates</h3>
-            <p>We upload the latest versions within 24 hours of release.</p>
-          </div>
-          <div class="trust-item">
-            <i class="fa-solid fa-hand-holding-heart"></i>
-            <h3>Totally Free</h3>
-            <p>No hidden costs, no premium memberships – just free downloads.</p>
-          </div>
-          <div class="trust-item">
-            <i class="fa-solid fa-users"></i>
-            <h3>1M+ Users</h3>
-            <p>Trusted by millions worldwide for their daily apps.</p>
-          </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDITORIAL PROCESS (custom, reflecting your site's values) -->
+<section id="process" class="container section-pad">
+  <h2 class="section-title">Our <span class="highlight">process</span></h2>
+  <p class="section-sub">How we ensure every download is safe and up‑to‑date.</p>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-number">1</div>
+      <h3>Source verification</h3>
+      <p>We only accept APKs from official developers or trusted mirrors.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">2</div>
+      <h3>Malware scan</h3>
+      <p>Every file is scanned with multiple antivirus engines.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">3</div>
+      <h3>Manual review</h3>
+      <p>Our team tests each app for functionality and privacy.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">4</div>
+      <h3>Continuous monitoring</h3>
+      <p>We track user reports and update apps promptly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CALL TO ACTION (only second external link) -->
+<section style="background: linear-gradient(120deg, #dbeafe, #ffffff); padding: 4rem 0;">
+  <div class="container" style="text-align: center;">
+    <h2 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem;">Ready to explore <span class="highlight">safe APKs</span>?</h2>
+    <p style="font-size: 1.3rem; color: #334155; max-width: 600px; margin: 0 auto 2rem;">Visit APKSmash.com and download your favorite apps and games.</p>
+    <a href="https://apksmash.com/en/" class="btn-primary" style="font-size: 1.2rem; padding: 1rem 2.5rem;"><i class="fa-solid fa-globe"></i> Go to APKSmash.com</a>
+    <p style="margin-top: 2rem; color: #475569;"><i class="fa-regular fa-circle-check" style="color: #325baa;"></i> No registration required • daily updates • free forever</p>
+  </div>
+</section>
+
+<!-- FOOTER (all internal links are dummy) -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">APK<span>Smash</span></div>
+        <p>Your trusted source for Android apps. Totally free and 100% safe.</p>
+        <div class="social-links">
+          <a href="#" onclick="return false;"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" onclick="return false;"><i class="fa-brands fa-telegram"></i></a>
         </div>
       </div>
-    </section>
-    <!-- EDITORIAL PROCESS (custom, reflecting your site's values) -->
-    <section id="process" class="container section-pad">
-      <h2 class="section-title">Our <span class="highlight">process</span>
-      </h2>
-      <p class="section-sub">How we ensure every download is safe and up‑to‑date.</p>
-      <div class="process-steps">
-        <div class="step">
-          <div class="step-number">1</div>
-          <h3>Source verification</h3>
-          <p>We only accept APKs from official developers or trusted mirrors.</p>
-        </div>
-        <div class="step">
-          <div class="step-number">2</div>
-          <h3>Malware scan</h3>
-          <p>Every file is scanned with multiple antivirus engines.</p>
-        </div>
-        <div class="step">
-          <div class="step-number">3</div>
-          <h3>Manual review</h3>
-          <p>Our team tests each app for functionality and privacy.</p>
-        </div>
-        <div class="step">
-          <div class="step-number">4</div>
-          <h3>Continuous monitoring</h3>
-          <p>We track user reports and update apps promptly.</p>
-        </div>
+      <div class="footer-col">
+        <h4 style="color:white;">Quick Links</h4>
+        <ul style="list-style: none; margin-top: 1rem;">
+          <li><a href="#" onclick="return false;" style="color:#94a3b8; text-decoration: none;">Home</a></li>
+          <li><a href="#" onclick="return false;" style="color:#94a3b8; text-decoration: none;">Applications</a></li>
+          <li><a href="#" onclick="return false;" style="color:#94a3b8; text-decoration: none;">Games</a></li>
+          <li><a href="#" onclick="return false;" style="color:#94a3b8; text-decoration: none;">Sitemap</a></li>
+        </ul>
       </div>
-    </section>
-    <!-- CALL TO ACTION -->
-    <section style="background: linear-gradient(120deg, #dbeafe, #ffffff); padding: 4rem 0;">
-      <div class="container" style="text-align: center;">
-        <h2 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem;">Ready to explore <span class="highlight">safe APKs</span>? </h2>
-        <p style="font-size: 1.3rem; color: #334155; max-width: 600px; margin: 0 auto 2rem;">Visit APKSmash.com and download your favorite apps and games.</p>
-        <a href="https://apksmash.com/en/" class="btn-primary" style="font-size: 1.2rem; padding: 1rem 2.5rem;">
-          <i class="fa-solid fa-globe"></i> Go to APKSmash.com </a>
-        <p style="margin-top: 2rem; color: #475569;">
-          <i class="fa-regular fa-circle-check" style="color: #325baa;"></i> No registration required • daily updates • free forever
-        </p>
+      <div class="footer-col">
+        <h4 style="color:white;">Legal</h4>
+        <ul style="list-style: none; margin-top: 1rem;">
+          <li><a href="#" onclick="return false;" style="color:#94a3b8; text-decoration: none;">Disclaimer</a></li>
+          <li><a href="#" onclick="return false;" style="color:#94a3b8; text-decoration: none;">Privacy Policy</a></li>
+          <li><a href="#" onclick="return false;" style="color:#94a3b8; text-decoration: none;">Terms of Service</a></li>
+          <li><a href="#" onclick="return false;" style="color:#94a3b8; text-decoration: none;">DMCA</a></li>
+        </ul>
       </div>
-    </section>
-    <!-- FOOTER (with real links from your site) -->
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-grid">
-          <div class="footer-col">
-            <div class="footer-logo">APK <span>Smash</span>
-            </div>
-            <p>Your trusted source for Android apps. Totally free and 100% safe.</p>
-            <div class="social-links">
-              <a href="https://www.facebook.com/APKSmash" target="_blank" rel="noopener">
-                <i class="fa-brands fa-facebook"></i>
-              </a>
-              <a href="https://t.me/APKSmash" target="_blank" rel="noopener">
-                <i class="fa-brands fa-telegram"></i>
-              </a>
-            </div>
-          </div>
-          <div class="footer-col">
-            <h4 style="color:white;">Quick Links</h4>
-            <ul style="list-style: none; margin-top: 1rem;">
-              <li>
-                <a href="https://apksmash.com/en/" style="color:#94a3b8; text-decoration: none;">Home</a>
-              </li>
-              <li>
-                <a href="https://apksmash.com/en/category/apps/" style="color:#94a3b8; text-decoration: none;">Applications</a>
-              </li>
-              <li>
-                <a href="https://apksmash.com/en/category/games/" style="color:#94a3b8; text-decoration: none;">Games</a>
-              </li>
-              <li>
-                <a href="https://apksmash.com/en/sitemap/" style="color:#94a3b8; text-decoration: none;">Sitemap</a>
-              </li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4 style="color:white;">Legal</h4>
-            <ul style="list-style: none; margin-top: 1rem;">
-              <li>
-                <a href="https://apksmash.com/en/disclaimer/" style="color:#94a3b8; text-decoration: none;">Disclaimer</a>
-              </li>
-              <li>
-                <a href="https://apksmash.com/en/privacy-policy/" style="color:#94a3b8; text-decoration: none;">Privacy Policy</a>
-              </li>
-              <li>
-                <a href="https://apksmash.com/en/terms-of-services/" style="color:#94a3b8; text-decoration: none;">Terms of Service</a>
-              </li>
-              <li>
-                <a href="https://apksmash.com/en/dmca/" style="color:#94a3b8; text-decoration: none;">DMCA</a>
-              </li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4 style="color:white;">Contact</h4>
-            <ul style="list-style: none; margin-top: 1rem;">
-              <li>
-                <a href="https://apksmash.com/en/contact-us/" style="color:#94a3b8; text-decoration: none;">Contact us</a>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <p>© 2025 APKSmash. All rights reserved. All trademarks are property of their owners.</p>
-        </div>
+      <div class="footer-col">
+        <h4 style="color:white;">Contact</h4>
+        <ul style="list-style: none; margin-top: 1rem;">
+          <li><a href="#" onclick="return false;" style="color:#94a3b8; text-decoration: none;">Contact us</a></li>
+        </ul>
       </div>
-    </footer>
-    <!-- Smooth scroll for anchor links -->
-    <script>
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-          e.preventDefault();
-          const target = document.querySelector(this.getAttribute('href'));
-          if (target) target.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-          });
-        });
-      });
-    </script>
-  </body>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 APKSmash. All rights reserved. All trademarks are property of their owners.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Smooth scroll for anchor links -->
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  // Prevent dummy links from causing page jump
+  document.querySelectorAll('a[href="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+    });
+  });
+</script>
+</body>
 </html>
